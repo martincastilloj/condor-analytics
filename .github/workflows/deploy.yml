@@ -1,5 +1,5 @@
 # Despliegue automático a GitHub Pages en cada push a main.
-# Requiere (una sola vez): Settings → Pages → Source: "GitHub Actions".
+# El paso "Setup Pages" (enablement: true) activa Pages solo; no hay pasos manuales.
 name: Deploy to GitHub Pages
 
 on:
@@ -33,6 +33,13 @@ jobs:
 
       - name: Build
         run: npm run build
+
+      - name: Setup Pages
+        # enablement: true activa GitHub Pages automáticamente en el primer run,
+        # así no hace falta el paso manual de Settings → Pages.
+        uses: actions/configure-pages@v5
+        with:
+          enablement: true
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
